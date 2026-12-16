@@ -1,24 +1,22 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 
-import { lightTheme } from '@/theme';
+import { makeStyles } from '@/ui/makeStyles';
+import { Text } from '@/ui/Text';
 
 export default function Index() {
+  const styles = useStyles();
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Memichi</Text>
+      <Text variant="title">Memichi</Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors }) => ({
   container: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: lightTheme.colors.background,
+    backgroundColor: colors.background,
   },
-  title: {
-    color: lightTheme.colors.text,
-    fontSize: 24,
-  },
-});
+}));
