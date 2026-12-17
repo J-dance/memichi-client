@@ -19,3 +19,6 @@ pnpm start
 ```
 
 Other scripts: `pnpm web`, `pnpm ios`, `pnpm android`, `pnpm typecheck`.
+
+In development the app expects the API on port 8787 of the computer running the
+Expo dev server. Without it, the app shows a "Can’t reach Memichi" screen.
