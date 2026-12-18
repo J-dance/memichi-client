@@ -1,5 +1,10 @@
-import { useState } from 'react';
-import { TextInput, type TextInputProps, View } from 'react-native';
+import { type Ref, useState } from 'react';
+import {
+  TextInput,
+  type TextInputInstance,
+  type TextInputProps,
+  View,
+} from 'react-native';
 
 import { makeStyles } from './makeStyles';
 import { Text } from './Text';
@@ -7,14 +12,16 @@ import { useTheme } from './useTheme';
 
 type InputProps = Omit<TextInputProps, 'style'> & {
   label: string;
-  hint?: string;
-  error?: string;
+  hint?: string | undefined;
+  error?: string | undefined;
+  ref?: Ref<TextInputInstance>;
 };
 
 export function Input({
   label,
   hint,
   error,
+  ref,
   onFocus,
   onBlur,
   ...props
@@ -34,6 +41,7 @@ export function Input({
         aria-invalid={!!error}
         placeholderTextColor={colors.textMuted}
         {...props}
+        ref={ref}
         onFocus={(event) => {
           setFocused(true);
           onFocus?.(event);
